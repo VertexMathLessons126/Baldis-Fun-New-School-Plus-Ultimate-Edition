@@ -1,16 +1,3 @@
-script.onload = async function () {
-  try {
-    var parts = [];
-    for (var i = 1; ; i++) {
-      var r = await fetch(buildUrl + "/BFNSPUE Alpha 6 Part 2b WebGL.data.part" + i);
-      if (!r.ok) break;
-      parts.push(await r.blob());
-    }
-    config.dataUrl = URL.createObjectURL(new Blob(parts));
-    await createUnityInstance(canvas, config, function (progress) {
-      progressBarFull.style.width = (100 * progress) + "%";
-    });
-    loadingBar.style.display = "none";
-    fitCanvas();
-  } catch (message) { alert(message); }
-};
+version https://git-lfs.github.com/spec/v1
+oid sha256:fa6cc746730cd4f000c5edcfb9d9a3ff78f077e8bc4ef7548e4c5bdcedcfa379
+size 553
