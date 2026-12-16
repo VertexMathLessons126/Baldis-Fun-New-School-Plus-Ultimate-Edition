@@ -1,3 +1,90 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b7683c4907be3ff95717ec8321c91cf0640b4a35d4437a6b23d79ab7cd426af1
-size 4354
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Baldi's Fun New School Plus Ultimate Edition</title>
+<link rel="shortcut icon" href="TemplateData/favicon.ico">
+<link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+<div id="unity-container">
+<canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+<div id="unity-loading-bar">
+<div id="unity-progress-bar-empty">
+<div id="unity-progress-bar-full"></div>
+</div>
+</div>
+<div id="unity-warning"></div>
+</div>
+<script>
+var canvas = document.querySelector("#unity-canvas");
+var loadingBar = document.querySelector("#unity-loading-bar");
+var progressBarFull = document.querySelector("#unity-progress-bar-full");
+var warningBanner = document.querySelector("#unity-warning");
+var ASPECT_W = 960;
+var ASPECT_H = 600;
+var ASPECT = ASPECT_W / ASPECT_H;
+function unityShowBanner(msg, type) {
+function updateBannerVisibility() { warningBanner.style.display = warningBanner.children.length ? 'block' : 'none'; }
+var div = document.createElement('div');
+div.innerHTML = msg;
+warningBanner.appendChild(div);
+if (type == 'error') div.style = 'background: red; padding: 10px;';
+else {
+if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+setTimeout(function () { warningBanner.removeChild(div); updateBannerVisibility(); }, 5000);
+}
+updateBannerVisibility();
+}
+function fitCanvas() {
+var w = window.innerWidth;
+var h = window.innerHeight;
+if (w <= 0 || h <= 0) return;
+var cw, ch;
+if (w / h > ASPECT) { ch = h; cw = Math.round(h * ASPECT); }
+else { cw = w; ch = Math.round(w / ASPECT); }
+canvas.style.width = cw + "px";
+canvas.style.height = ch + "px";
+}
+window.addEventListener("resize", fitCanvas);
+window.addEventListener("orientationchange", function () { setTimeout(fitCanvas, 150); });
+if (window.visualViewport) window.visualViewport.addEventListener("resize", fitCanvas);
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("touchmove", function (e) {
+if (e.scale !== undefined && e.scale !== 1) e.preventDefault();
+if (e.touches && e.touches.length > 1) e.preventDefault();
+}, { passive: false });
+document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+fitCanvas();
+var buildUrl = "Build";
+var loaderUrl = buildUrl + "/BFNSPUE Alpha 6 Part 2b WebGL.loader.js";
+var config = {
+dataUrl: buildUrl + "/BFNSPUE Alpha 6 Part 2b WebGL.data",
+frameworkUrl: buildUrl + "/BFNSPUE Alpha 6 Part 2b WebGL.framework.js",
+codeUrl: buildUrl + "/BFNSPUE Alpha 6 Part 2b WebGL.wasm",
+streamingAssetsUrl: "StreamingAssets",
+companyName: "JohnsterSpaceGames",
+productName: "Baldi's Fun New School Plus Ultimate Edition",
+productVersion: "0.2.5b",
+showBanner: unityShowBanner
+};
+config.devicePixelRatio = 1;
+loadingBar.style.display = "block";
+var script = document.createElement("script");
+script.src = loaderUrl;
+script.onload = function () {
+createUnityInstance(canvas, config, function (progress) {
+progressBarFull.style.width = (100 * progress) + "%";
+}).then(function () {
+loadingBar.style.display = "none";
+fitCanvas();
+}).catch(function (message) { alert(message); });
+};
+document.body.appendChild(script);
+</script>
+<script>window.__CF$cv$params={r:'a6a979bfcda6539e',t:'MTc5NzM3OTkzNw==',u:'01a27c31482277108df3944b29f574fc',ut:'Ci8FdXlRkKqFaKQCY2KORNR1dlRMrauizbBEik4--IhCXFrgS93q909xgc1cWLKds9twomwr3R8LRLrPJmIg1m-oEzGiwW3SR-eoD6Bzo4rn20z4VJAEYiYG_hJJIqm53Nnafl1oKTGwp-WU0Gg3TwEyBwlLXP6PoEz6Ge7jYDJW1U4K0qRYBImgV5LZtPrQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6a979bfcda6539e',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
